@@ -46,7 +46,7 @@ export function LegalPage({
           {description}
         </p>
         <p className="mt-6 text-[11px] font-medium tracking-[0.18em] text-muted-foreground/80 uppercase">
-          Last updated · {updated}
+          Last updated {updated}
         </p>
         <div className="mt-10 space-y-8 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
           {children}

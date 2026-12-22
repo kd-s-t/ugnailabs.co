@@ -23,12 +23,12 @@ export const experiments: Product[] = [
     platforms: ["web", "ai"],
   },
   {
-    name: "Biringham",
+    name: "Evo",
     tag: "Local AI",
     blurb:
-      "Native macOS app for offline chat and coding. Open a folder, talk to local Ollama models, drop screenshots, track usage per project.",
-    href: "/products/biringham",
-    image: "/products/biri-logo.png",
+      "A coding partner that lives on your Mac. Chat, open a folder, and keep working offline.",
+    href: "/products/evo",
+    image: "/products/evo-logo.png",
     comingSoon: true,
     statusLabel: "In development",
     platforms: ["macos", "ai"],

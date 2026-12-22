@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, FolderOpen, MessageSquare, Shield } from "lucide-react";
+import { ArrowLeft, FolderOpen, KeyRound, MessageSquare, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
 import { cn } from "@/lib/utils";
@@ -15,22 +15,22 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const features = [
   {
     icon: MessageSquare,
-    title: "Offline chat",
-    detail: "Talk to local Ollama models. After download, no cloud round-trip.",
+    title: "Talk it through",
+    detail: "Ask in plain language. Evo answers with models installed on your Mac.",
   },
   {
     icon: FolderOpen,
-    title: "Open a folder",
-    detail: "Code with the model in your project. Diffs you accept, files that stay local.",
+    title: "Work in the project",
+    detail: "Open a folder, review the suggested edits, and accept what looks right.",
   },
   {
     icon: Shield,
-    title: "Private by default",
-    detail: "Your work never leaves the Mac. What happens here stays unseen.",
+    title: "Stay in control",
+    detail: "No account to create. Your chats and files stay on your computer.",
   },
 ] as const;
 
-export function BiringhamPage() {
+export function EvoPage() {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -100,8 +100,8 @@ export function BiringhamPage() {
               transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
             />
             <Image
-              src="/products/biri-logo.png"
-              alt="Biringham"
+              src="/products/evo-logo.png"
+              alt="Evo"
               width={160}
               height={160}
               priority
@@ -115,7 +115,7 @@ export function BiringhamPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.1, ease }}
           >
-            Biringham
+            Evo
           </motion.h1>
 
           <motion.p
@@ -124,7 +124,7 @@ export function BiringhamPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.2, ease }}
           >
-            Offline chat and coding on your Mac. Your code never leaves the device.
+            Meet the coding partner that lives on your Mac.
           </motion.p>
 
           <motion.div
@@ -138,12 +138,12 @@ export function BiringhamPage() {
             </span>
             <Button
               nativeButton={false}
-              render={<a href="#features" />}
+              render={<a href="#pricing" />}
               variant="outline"
               size="lg"
               className="h-11 rounded-md border-white/20 bg-white/5 px-5 text-white hover:bg-white/10 hover:text-white"
             >
-              See what it does
+              See pricing
             </Button>
           </motion.div>
         </div>
@@ -161,14 +161,14 @@ export function BiringhamPage() {
             transition={{ duration: 0.7, ease }}
           >
             <p className="text-xs font-medium tracking-[0.3em] text-[#1ec8b0] uppercase">
-              Local AI
+              How it works
             </p>
             <h2 className="mt-3 max-w-xl font-[family-name:var(--font-display)] text-[clamp(1.85rem,3.5vw,2.75rem)] font-semibold tracking-tight text-white">
-              Native macOS. Models on disk.
+              Chat. Open a folder. Keep moving.
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-white/55">
-              Chat offline, open a project folder, drop screenshots, and track
-              usage per project. Built for Apple Silicon and Ollama.
+              Evo helps you think through code, edit a project, and see what
+              each reply uses.
             </p>
           </motion.div>
 
@@ -207,6 +207,66 @@ export function BiringhamPage() {
         </div>
       </section>
 
+      <section id="pricing" className="relative border-t border-white/8">
+        <div className="mx-auto w-full max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, ease }}
+          >
+            <p className="text-xs font-medium tracking-[0.3em] text-[#1ec8b0] uppercase">
+              Pricing
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.5, ease }}
+            className="mt-8 border-t border-white/10 pt-8"
+          >
+            <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+              <p className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-white">
+                $99
+              </p>
+              <p className="pb-1 text-sm leading-relaxed text-white/55">
+                Next one free updates
+              </p>
+              <form
+                action="/api/products/evo/paypal/create"
+                method="post"
+                target="_blank"
+              >
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="h-11 rounded-md bg-[#1ec8b0] px-5 text-[#0c1012] hover:bg-[#1ec8b0]/90"
+                >
+                  Get now
+                </Button>
+              </form>
+            </div>
+            <div className="mt-6 flex gap-4">
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#1ec8b0]/12 text-[#1ec8b0] ring-1 ring-[#1ec8b0]/25">
+                <KeyRound className="size-5" strokeWidth={1.75} aria-hidden />
+              </span>
+              <div>
+                <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">
+                  Just the key
+                </h3>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/55">
+                  After you pay, the serial lands in your inbox. Paste it into
+                  Evo and you are in. Save the email. You will want that key when
+                  the next version comes out.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       <section className="relative overflow-hidden border-t border-white/8">
         <div
           className="pointer-events-none absolute inset-0"
@@ -224,15 +284,14 @@ export function BiringhamPage() {
             transition={{ duration: 0.7, ease }}
           >
             <p className="text-xs font-medium tracking-[0.3em] text-[#d4a030] uppercase">
-              Built for blackout
+              Made for real work
             </p>
             <h2 className="mx-auto mt-3 max-w-2xl font-[family-name:var(--font-display)] text-[clamp(1.85rem,3.5vw,2.75rem)] font-semibold tracking-tight text-white">
-              World War 3 is coming. The grid will go dark.
+              Keep coding when the Wi-Fi drops.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/55 sm:text-lg">
-              Blackout worldwide. No internet. No electricity from the grid.
-              Just your solar panels, your laptop, and Biringham, with models already
-              on disk.
+              Evo runs on your Mac with local models, so a quiet afternoon, a
+              flight, or a weak connection does not stop the session.
             </p>
           </motion.div>
         </div>
@@ -255,10 +314,10 @@ export function BiringhamPage() {
             transition={{ duration: 0.7, ease }}
           >
             <p className="text-xs font-medium tracking-[0.3em] text-[#d4a030] uppercase">
-              Local by default
+              Evo
             </p>
             <h2 className="mx-auto mt-3 max-w-2xl font-[family-name:var(--font-display)] text-[clamp(1.85rem,3.5vw,2.75rem)] font-semibold tracking-tight text-white">
-              Your project stays on your Mac.
+              A calmer way to code with AI.
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-white/55">
               A product of UgnAI Labs Co.
@@ -281,13 +340,13 @@ export function BiringhamPage() {
 
       <footer className="mt-auto border-t border-white/8 py-10 text-center">
         <p className="text-xs text-white/40">
-          ©2026 UgnAI Labs Co. · Biringham
+          ©2026 UgnAI Labs Co. · Evo
         </p>
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-white/45">
-          <Link href="/products/biringham/privacy" className="transition hover:text-white">
+          <Link href="/products/evo/privacy" className="transition hover:text-white">
             Privacy
           </Link>
-          <Link href="/products/biringham/terms" className="transition hover:text-white">
+          <Link href="/products/evo/terms" className="transition hover:text-white">
             Terms
           </Link>
           <a
