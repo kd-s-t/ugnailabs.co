@@ -15,7 +15,7 @@ import {
   StackOverflowIcon,
 } from "@/components/social-icons";
 import { experiments } from "@/lib/experiments";
-import { products } from "@/lib/products";
+import type { Product } from "@/lib/products";
 import { services } from "@/lib/services";
 import { socialLinks } from "@/lib/social";
 import { team } from "@/lib/team";
@@ -35,7 +35,7 @@ function initials(name: string) {
   return `${parts[0]![0] ?? ""}${parts[1]![0] ?? ""}`.toUpperCase();
 }
 
-export function HomePage() {
+export function HomePage({ items }: { items: Product[] }) {
   const reduceMotion = useReducedMotion();
   const [contactOpen, setContactOpen] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
@@ -302,7 +302,7 @@ export function HomePage() {
             </p>
           </motion.div>
 
-          <ProductList items={products} />
+          <ProductList items={items} />
         </div>
       </main>
 

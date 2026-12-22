@@ -1,0 +1,26 @@
+aws_region   = "ap-southeast-1"
+project_name = "ugnailabs"
+environment  = "prod"
+
+ec2_instance_type  = "t3.small"
+ec2_root_volume_gb = 30
+app_port           = 3023
+
+http_allowed_cidrs = ["0.0.0.0/0"]
+
+app_domain = ""
+acme_email = ""
+
+shared_vpc_name                 = "x-court-cebu-prod"
+shared_public_subnet_name       = "x-court-cebu-prod-public"
+shared_rds_identifier           = "x-court-cebu-prod"
+shared_rds_security_group_name  = "x-court-cebu-prod-rds"
+shared_rds_master_username      = "xcourt"
+shared_rds_master_database      = "xcourt"
+
+app_database_name     = "ugnailabsco"
+app_database_username = "ugnailabs"
+
+xcourt_state_path = "/Users/kenn/Documents/Web Apps/x-court-cebu-files/x-court-cebu/terraform/terraform.tfstate"
+
+paypal_mode = "sandbox"

@@ -1,3 +1,6 @@
+import { loadXCourtPlayers } from "@/lib/xcourt-players";
+import { loadYumisPlayers } from "@/lib/yumis-players";
+
 export type Product = {
   name: string;
   blurb: string;
@@ -45,7 +48,6 @@ export const products: Product[] = [
       "Direct-booking stay in Cebu IT Park: availability, check-in, and local payments.",
     href: "/products/yumis-intimate-abode",
     image: "/products/yumis-logo.png",
-    users: 2,
     platforms: ["ios", "android", "web"],
   },
   {
@@ -56,7 +58,22 @@ export const products: Product[] = [
     href: "/products/x-court-cebu",
     image: "/products/xcourt-logo.png",
     wideImage: true,
-    users: 701,
     platforms: ["ios", "android", "web", "ai"],
   },
 ];
+
+export async function productsWithLiveCounts() {
+  const [yumisPlayers, xcourtPlayers] = await Promise.all([
+    loadYumisPlayers(),
+    loadXCourtPlayers(),
+  ]);
+  return products.map((product) => {
+    if (product.name === "Yumi's Intimate Abode") {
+      return { ...product, users: yumisPlayers };
+    }
+    if (product.name === "X Court Cebu") {
+      return { ...product, users: xcourtPlayers };
+    }
+    return product;
+  });
+}
